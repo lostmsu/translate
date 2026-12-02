@@ -14,6 +14,7 @@ use tokio_stream::wrappers::ReceiverStream;
 pub async fn translate(
     url: Url,
     key: &str,
+    target_language: &str,
     mime: &str,
     audio: mpsc::Receiver<Bytes>,
 ) -> Result<()> {
@@ -24,7 +25,7 @@ pub async fn translate(
     let body = ReceiverStream::new(audio).map(Ok::<_, io::Error>);
     let response = client
         .post(url)
-        .query(&[("translate_to", "English"), ("finalize", "true")])
+        .query(&[("translate_to", target_language), ("finalize", "true")])
         .bearer_auth(key)
         .header(CONTENT_TYPE, mime)
         .body(Body::wrap_stream(body))

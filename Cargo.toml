@@ -2,7 +2,7 @@
 name = "translate"
 version = "0.1.0"
 edition = "2024"
-description = "Live English speech translation with Parakeet and Nemotron"
+description = "Live speech translation with Parakeet and Nemotron"
 
 [dependencies]
 anyhow = "1"

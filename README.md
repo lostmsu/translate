@@ -1,6 +1,6 @@
 # translate
 
-Stream speech to the Parakeet + Nemotron service and print the English translation of each completed utterance. Each translation is flushed to stdout followed by two newline characters. Diagnostics go to stderr.
+Stream speech to the Parakeet + Nemotron service and translate each completed utterance into English by default. Each translation is flushed to stdout followed by two newline characters. Diagnostics go to stderr.
 
 ## Run
 
@@ -11,6 +11,8 @@ translate
 ```
 
 This uses the system's default microphone. Press Ctrl+C to stop recording and wait for the last translation. A second Ctrl+C exits immediately. Use `--input mic` to select the microphone when stdin is redirected.
+
+Choose a target language with `translate --target-language Spanish`. To use the same language across runs, set `TRANSLATE_TARGET_LANGUAGE`. The command-line option takes precedence. Quote names with spaces, for example `translate --target-language "Portuguese (Brazil)"`.
 
 ## Pipe audio
 

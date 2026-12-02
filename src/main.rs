@@ -31,9 +31,20 @@ enum Source {
 struct Args {
     #[arg(long, value_enum, default_value = "auto")]
     input: Source,
+    /// Language to translate speech into, such as Spanish or Portuguese (Brazil).
+    #[arg(long, env = "TRANSLATE_TARGET_LANGUAGE", default_value = "English", value_name = "LANGUAGE", value_parser = parse_target_language)]
+    target_language: String,
     /// Full URL of the combined streaming endpoint.
     #[arg(long, env = "TRANSLATE_URL", hide_env_values = true)]
     url: Url,
+}
+
+fn parse_target_language(value: &str) -> Result<String, &'static str> {
+    let language = value.trim();
+    if language.is_empty() {
+        return Err("expected a target language name");
+    }
+    Ok(language.to_owned())
 }
 
 #[tokio::main]
@@ -66,7 +77,7 @@ async fn main() -> Result<()> {
         let mime = input.content_type;
         let (tx, rx) = mpsc::channel(8);
         tokio::try_join!(
-            service::translate(args.url, &key, mime, rx),
+            service::translate(args.url, &key, &args.target_language, mime, rx),
             input.upload(tx, stopping)
         )?;
         Ok(())
