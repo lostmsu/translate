@@ -1,6 +1,16 @@
 # translate
 
-Stream speech to the Parakeet + Nemotron service and translate each completed utterance into English by default. Each translation is flushed to stdout followed by two newline characters. Diagnostics go to stderr.
+Stream speech to the Parakeet + Nemotron service and translate each completed utterance into English by default. A speaker change starts a new line. Each completed utterance is flushed to stdout followed by two newline characters. Diagnostics go to stderr.
+
+```text
+-0 Hi!
+-1 Hi!
+
+-0 How is it going?
+-1 I am well, thank you!
+```
+
+Speaker numbers come from the service, which assigns them independently for each utterance. The same number can refer to a different voice after a blank line. When the translation lacks speaker tags, the client aligns it to the speaker-tagged transcript using sentence boundaries or word timings. Those boundaries are approximate. `-?` marks text whose speaker could not be determined.
 
 ## Run
 

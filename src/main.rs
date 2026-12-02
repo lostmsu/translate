@@ -1,4 +1,5 @@
 mod audio;
+mod conversation;
 mod encoder;
 mod opus_input;
 mod service;
